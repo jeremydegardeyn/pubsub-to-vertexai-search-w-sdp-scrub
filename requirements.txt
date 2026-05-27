@@ -1,0 +1,16 @@
+# Apache Beam with GCP extras (Pub/Sub, BigQuery, Dataflow)
+apache-beam[gcp]==2.56.0
+
+# Vertex AI SDK — embeddings + Vector Search
+google-cloud-aiplatform>=1.51.0
+vertexai>=1.51.0
+
+# BigQuery Storage Write API (required for WriteToBigQuery STORAGE_WRITE_API)
+google-cloud-bigquery>=3.19.0
+google-cloud-bigquery-storage>=2.24.0
+
+# Cloud Sensitive Data Protection (DLP)
+google-cloud-dlp>=3.19.0
+
+# Shared Google API core (retry, exceptions)
+google-api-core>=2.15.0
