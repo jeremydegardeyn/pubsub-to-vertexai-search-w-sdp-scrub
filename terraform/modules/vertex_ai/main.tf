@@ -24,7 +24,14 @@ resource "google_vertex_ai_index" "embeddings" {
     config {
       dimensions                  = var.embedding_dim
       approximate_neighbors_count = 150
-      distance_measure_type       = "COSINE_DISTANCE"
+
+      # DOT_PRODUCT_DISTANCE is used instead of COSINE_DISTANCE because:
+      #   1. COSINE_DISTANCE requires feature_norm_type = "UNIT_L2_NORM" which
+      #      is not exposed in the Terraform google-beta provider, causing a 400.
+      #   2. text-embedding-004 vectors are already unit L2-normalized, so
+      #      dot-product distance is mathematically identical to cosine similarity.
+      #      Scores will be in [-1, 1]; higher = more similar.
+      distance_measure_type = "DOT_PRODUCT_DISTANCE"
 
       algorithm_config {
         tree_ah_config {
