@@ -20,18 +20,15 @@ terraform {
 }
 
 provider "google" {
-  project = var.project_id
-  region  = var.region
-
-  # Required for APIs (like DLP) that enforce a quota project.
-  # Without this, Terraform uses Google's default ADC project (764086051850)
-  # instead of your project, triggering a 403 SERVICE_DISABLED error.
+  project               = var.project_id
+  region                = var.region
+  billing_project       = var.project_id
   user_project_override = true
 }
 
 provider "google-beta" {
-  project = var.project_id
-  region  = var.region
-
+  project               = var.project_id
+  region                = var.region
+  billing_project       = var.project_id
   user_project_override = true
 }
